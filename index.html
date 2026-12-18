@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Add a Favicon to Your Site — HTML, Next.js, React, WordPress &amp; Shopify (2026)</title>
+<meta name="description" content="Copy-paste favicon instructions for every stack: plain HTML, Next.js App Router, React/Vite, WordPress and Shopify — where the files go, the exact tags, and the gotchas that stop icons from showing up.">
+<link rel="canonical" href="https://easy28.github.io/add-favicon-cheatsheet/">
+<style>
+  :root { --ink:#1a2332; --mut:#5a6a7f; --line:#e3e8ef; --acc:#1f5e8c; --bg:#fbfcfd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:880px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:.2em 0 .4em; }
+  h2 { font-size:1.25rem; margin:2.2em 0 .6em; padding-bottom:.25em; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.02rem; margin:1.4em 0 .4em; }
+  p.lede { font-size:1.06rem; color:var(--mut); }
+  table { border-collapse:collapse; width:100%; margin:1em 0 1.4em; font-size:.93rem; background:#fff; }
+  th,td { border:1px solid var(--line); padding:.5em .65em; text-align:left; vertical-align:top; }
+  th { background:#f2f5f8; font-weight:600; }
+  code { background:#eef2f6; padding:.12em .35em; border-radius:4px; font-size:.88em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#122033; color:#dce8f5; padding:1em 1.2em; border-radius:8px; overflow-x:auto; font-size:.86rem; line-height:1.55; }
+  pre code { background:none; color:inherit; padding:0; }
+  a { color:var(--acc); }
+  ul.checks { list-style:none; padding-left:0; }
+  ul.checks li { padding:.4em 0 .4em 3.4em; position:relative; }
+  .tag { position:absolute; left:0; top:.55em; font-size:.68rem; font-weight:700; letter-spacing:.06em; background:#e7f0f7; color:var(--acc); padding:.15em .5em; border-radius:4px; }
+  .note { background:#f2f7fb; border:1px solid #d7e5ef; border-radius:8px; padding:.9em 1.1em; margin:1.2em 0; font-size:.95rem; }
+  .warn { background:#fff7ec; border:1px solid #f0d9b5; border-radius:8px; padding:.9em 1.1em; margin:1.2em 0; font-size:.95rem; }
+  footer { margin-top:3em; padding-top:1.2em; border-top:2px solid var(--line); font-size:.92rem; color:var(--mut); }
+</style>
+</head>
+<body>
+<main>
+<h1>How to Add a Favicon to Your Site</h1>
+<p class="lede">The exact files and the exact tags for five stacks — plain HTML, Next.js (App Router), React/Vite, WordPress and Shopify. Copy the block for your stack, drop the files where the table says, and verify. Every linked generator runs <strong>100% in your browser</strong>; no account, nothing uploaded.</p>
+
+<h2>1 · The five-file set worth shipping in 2026</h2>
+<p>Whatever the stack, the output is the same small bundle. Generate it once, commit it, forget it:</p>
+<table>
+  <tr><th>File</th><th>Size</th><th>Job</th><th>Make it</th></tr>
+  <tr><td><code>favicon.ico</code></td><td>16 + 32 + 48 in one file</td><td>The root fallback every browser still requests</td><td><a href="https://favicon.one/convert/png-to-ico/">PNG→ICO</a> · <a href="https://favicon.one/convert/svg-to-ico/">SVG→ICO</a></td></tr>
+  <tr><td><code>icon.svg</code></td><td>vector</td><td>Crisp icon in every browser that reads SVG</td><td><a href="https://favicon.one/svg-favicon-generator/">SVG favicon generator</a></td></tr>
+  <tr><td><code>icon-192.png</code></td><td>192×192</td><td>Android home screen, PWA manifest</td><td><a href="https://favicon.one/size/192x192/">192×192 generator</a></td></tr>
+  <tr><td><code>icon-512.png</code></td><td>512×512</td><td>PWA splash, app-store listings</td><td><a href="https://favicon.one/size/512x512/">512×512 generator</a></td></tr>
+  <tr><td><code>apple-touch-icon.png</code></td><td>180×180, no transparency</td><td>iOS home screen (Safari ignores <code>favicon.ico</code>)</td><td><a href="https://favicon.one/blog/apple-touch-icon-guide/">apple-touch-icon guide</a></td></tr>
+</table>
+<p>Starting from nothing? A logo upload at <a href="https://favicon.one/">favicon.one</a> exports the whole set in one pass; with no logo at all, the <a href="https://favicon.one/text-to-favicon/">text-to-favicon generator</a> or the <a href="https://favicon.one/emoji-to-favicon/">emoji favicon generator</a> will do. Why each size exists: <a href="https://favicon.one/blog/favicon-size-guide/">the favicon size guide</a>.</p>
+
+<h2>2 · Plain HTML / any static site</h2>
+<p>Drop the five files in the site root (next to <code>index.html</code>) and paste this into <code>&lt;head&gt;</code>:</p>
+<pre><code>&lt;link rel="icon" href="/favicon.ico" sizes="48x48"&gt;
+&lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</code></pre>
+<ul class="checks">
+  <li><span class="tag">READ</span> Tag order, which lines are optional in 2026, and where they belong: <a href="https://favicon.one/blog/add-favicon-html/">adding a favicon in plain HTML</a></li>
+  <li><span class="tag">NOTE</span> <code>/icon-512.png</code> isn't linked from HTML on purpose — it's only referenced by the web app manifest. Add the manifest when you want installable PWA behaviour.</li>
+</ul>
+
+<h2>3 · Next.js (App Router)</h2>
+<p>Next.js has two supported routes — pick <em>one</em>, not both:</p>
+<h3>Option A — file conventions (simplest)</h3>
+<p>Put the files directly in <code>app/</code>. Next auto-wires the <code>&lt;link&gt;</code> tags and hashes the URL for cache-busting:</p>
+<pre><code>app/
+├── favicon.ico        → &lt;link rel="icon" href="/favicon.ico"&gt;
+├── icon.svg           → &lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+└── apple-icon.png     → &lt;link rel="apple-touch-icon" href="/apple-icon.png"&gt;</code></pre>
+<h3>Option B — metadata API</h3>
+<p>Keep the files in <code>public/</code> and declare them in <code>app/layout.tsx</code>:</p>
+<pre><code>export const metadata = {
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+};</code></pre>
+<ul class="checks">
+  <li><span class="tag">READ</span> File naming rules, <code>icon.png</code> vs <code>icon.svg</code>, and the static-export caveats: <a href="https://favicon.one/blog/add-favicon-nextjs/">favicon in Next.js</a></li>
+  <li><span class="tag">GOTCHA</span> Using <code>app/icon.*</code> <em>and</em> <code>metadata.icons</code> together renders duplicate tags — pick one route.</li>
+</ul>
+
+<h2>4 · React (Vite / CRA)</h2>
+<p>Static files go in <code>public/</code> — Vite (and CRA) copy that folder verbatim to the build root, so <code>public/favicon.ico</code> is served at <code>/favicon.ico</code>:</p>
+<pre><code>public/
+├── favicon.ico
+├── icon.svg
+├── icon-192.png
+└── apple-touch-icon.png</code></pre>
+<p>Then reference them from the <code>&lt;head&gt;</code> of <code>index.html</code> at the project root:</p>
+<pre><code>&lt;link rel="icon" href="/favicon.ico" sizes="48x48"&gt;
+&lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</code></pre>
+<ul class="checks">
+  <li><span class="tag">READ</span> Why importing from <code>src/</code> is the wrong move, and why the dev server keeps showing the old icon: <a href="https://favicon.one/blog/add-favicon-react/">favicon in React</a></li>
+  <li><span class="tag">GOTCHA</span> On older CRA setups the tag in <code>public/index.html</code> uses <code>%PUBLIC_URL%/favicon.ico</code>. Vite uses a plain <code>/favicon.ico</code>.</li>
+</ul>
+
+<h2>5 · WordPress</h2>
+<p><strong>No code:</strong> Appearance → Customize → Site Identity → <em>Site Icon</em>. Upload a square image of at least 512×512; WordPress crops it and generates every size (browser tab, Apple touch icon, Android).</p>
+<p><strong>Theme-level control</strong> (child theme <code>functions.php</code>), useful when a theme or SEO plugin is overriding the Customizer icon:</p>
+<pre><code>add_action('wp_head', function () {
+  $uri = get_stylesheet_directory_uri();
+  echo '&lt;link rel="icon" href="' . $uri . '/assets/icon.svg" type="image/svg+xml"&gt;';
+  echo '&lt;link rel="apple-touch-icon" href="' . $uri . '/assets/apple-touch-icon.png"&gt;';
+});</code></pre>
+<ul class="checks">
+  <li><span class="tag">READ</span> Site Icon vs theme tags, what happens on the front page vs admin, and the SEO-snapshot angle: <a href="https://favicon.one/blog/favicon-wordpress/">favicon in WordPress</a></li>
+  <li><span class="tag">GOTCHA</span> Caching plugins and CDNs serve the old icon long after you change it — purge after swapping, then hard-reload.</li>
+</ul>
+
+<h2>6 · Shopify</h2>
+<p><strong>No code (Dawn and most Online Store 2.0 themes):</strong> Online Store → Themes → Customize → Theme settings → <em>Favicon</em> → pick a square image (512×512 source recommended). The theme renders the icon tags for you.</p>
+<p><strong>Theme code</strong> (Online Store → Themes → Edit code): upload the image under <em>Assets</em>, then add before <code>&lt;/head&gt;</code> in <code>layout/theme.liquid</code>:</p>
+<pre><code>&lt;link rel="icon" href="{{ 'favicon.png' | asset_url }}" type="image/png"&gt;
+&lt;link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}"&gt;</code></pre>
+<ul class="checks">
+  <li><span class="tag">READ</span> Where the setting hides in different themes, and the 32×32 display limitation worth knowing about: <a href="https://favicon.one/blog/favicon-shopify/">favicon in Shopify</a></li>
+  <li><span class="tag">GOTCHA</span> A <code>favicon.ico</code> sitting in the theme root does <em>not</em> get served — use the theme setting or <code>asset_url</code>.</li>
+</ul>
+
+<h2>7 · After you ship: the three things that still go wrong</h2>
+<ul class="checks">
+  <li><span class="tag">FIX</span> <strong>Still the old icon / no icon.</strong> 90% of the time it's cache, a 404 href, or a file in the wrong folder. Walk the symptom → cause → fix list: <a href="https://favicon.one/blog/favicon-not-showing/">favicon not showing: 10 causes</a>, or the one-page <a href="https://easy28.github.io/favicon-debugging-checklist/">Favicon Debugging Checklist</a></li>
+  <li><span class="tag">FIX</span> <strong>Blurry on retina.</strong> You upscaled a small source instead of exporting per size — <a href="https://favicon.one/blog/favicon-blurry/">why favicons go blurry</a>. Sizes: <a href="https://favicon.one/size/16x16/">16×16</a> · <a href="https://favicon.one/size/32x32/">32×32</a> · <a href="https://favicon.one/size/192x192/">192×192</a> · <a href="https://favicon.one/size/512x512/">512×512</a></li>
+  <li><span class="tag">FIX</span> <strong>Invisible in dark browser themes.</strong> One SVG with a <code>prefers-color-scheme</code> block covers both: <a href="https://favicon.one/blog/favicon-dark-mode/">dark-mode favicons</a> · Safari's mask-icon variant: <a href="https://favicon.one/blog/dark-mode-favicon-safari/">Safari dark mode</a> · format trade-offs: <a href="https://favicon.one/blog/svg-vs-png-favicon/">SVG vs PNG</a></li>
+</ul>
+
+<h2>8 · Verify what production actually serves</h2>
+<ul class="checks">
+  <li><span class="tag">CHECK</span> Run the live URL through the <a href="https://favicon.one/favicon-checker/">Favicon Checker</a> — it reads the declared tags and reports what each one resolves to (status, size, type)</li>
+  <li><span class="tag">CHECK</span> Want to see how a site you admire wired its icons? <a href="https://favicon.one/favicon-downloader/">Favicon Downloader</a> pulls every declared icon from any URL</li>
+  <li><span class="tag">CHECK</span> Converting rather than creating: <a href="https://favicon.one/blog/convert-png-to-favicon/">PNG→favicon walkthrough</a> · <a href="https://favicon.one/convert/jpg-to-favicon/">JPG→favicon set</a> · <a href="https://favicon.one/convert/svg-to-ico/">SVG→ICO</a></li>
+</ul>
+
+<div class="note">New to the term itself? <a href="https://favicon.one/what-is-a-favicon/">What a favicon actually is</a> covers the file formats and how browsers pick which icon to show.</div>
+
+<footer>
+  <p>Part of a three-page favicon reference set — companions: <a href="https://easy28.github.io/favicon-debugging-checklist/">The Favicon Debugging Checklist</a> (symptom → cause → fix) and the <a href="https://easy28.github.io/favicon-size-cheatsheet/">Favicon Sizes &amp; Formats Cheat Sheet</a> (every size and format, with copy-paste tags). All generators linked above are free, browser-side, and require no signup.</p>
+</footer>
+</main>
+</body>
+</html>
